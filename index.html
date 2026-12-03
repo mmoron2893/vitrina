@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vitrina web de Micky</title>
+<meta name="description" content="Páginas web de prueba: restaurante, portafolio y construcción. Velas en celular, tablet o PC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700&family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef1,#121417);--ink:light-dark(#15171a,#eef0f3);--mut:light-dark(#5b616b,#a3a9b3);--bar:light-dark(#ffffff,#1b1e22);--line:light-dark(#d6d9de,#2c3036);--acc:light-dark(#1f4fff,#7d9bff)}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.bar{position:sticky;top:0;z-index:20;background:var(--bar);border-bottom:1px solid var(--line);padding:10px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none}
+.tabs a,.dev button{font:600 14px Inter,sans-serif;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;white-space:nowrap;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current=page],.dev button[aria-pressed=true]{background:var(--ink);color:var(--bar);border-color:var(--ink)}
+.dev{display:none;gap:4px}
+@media(min-width:900px){.dev{display:flex}}
+.note{font-size:13px;color:var(--mut);text-align:center;padding:10px 16px;margin:0}
+.room{padding:0}
+.room.framed{padding:28px 16px 40px}
+.stage{container-type:inline-size;margin:0 auto;background:#fff;color:#111;transition:max-width .35s ease;overflow:hidden}
+.room.framed .stage{border-radius:28px;border:10px solid #1a1a1a;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@media(prefers-reduced-motion:reduce){.stage{transition:none}}
+.site{display:block}
+.w{padding-left:max(5cqw,16px);padding-right:max(5cqw,16px);max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-radius:999px;padding:13px 22px;min-height:46px;border:0;cursor:pointer;font-size:16px}
+svg.art{display:block;width:100%;height:100%}
+
+/* ---------- Restaurante ---------- */
+.r{--maiz:#f6b70f;--selva:#0f5a3a;--frijol:#1d1410;--ajo:#fff8e6;--aji:#d83a20;font-family:Nunito,sans-serif;background:var(--ajo);color:var(--frijol)}
+.r h1,.r h2,.r h3{font-family:"Lilita One",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+.r-nav{background:var(--selva);color:#fff}
+.r-nav .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+.r-nav b{font-family:"Lilita One";font-size:24px;font-weight:400;color:var(--maiz)}
+.r-nav nav{display:flex;gap:16px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.r-nav nav a{color:#fff;text-decoration:none}
+.r-hero{background:var(--maiz)}
+.r-hero .w{display:grid;gap:12px;padding-block:28px 0}
+.r-hero h1{font-size:clamp(40px,9cqw,84px);color:var(--frijol)}
+.r-hero p{font-size:18px;max-width:30em;margin:12px 0 20px}
+.r-hero .pic{height:clamp(220px,42cqw,420px)}
+.r .btn.wa{background:var(--selva);color:#fff}
+.r .btn.alt{background:transparent;color:var(--frijol);box-shadow:inset 0 0 0 2px var(--frijol)}
+.r-hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.r-menu{padding-block:48px}
+.r-menu h2{font-size:clamp(32px,5cqw,48px);color:var(--selva)}
+.r-cats{display:grid;gap:28px;margin-top:24px}
+.r-cats h3{font-size:22px;color:var(--aji);margin-bottom:8px}
+.r-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:2px dotted #e3cf9c}
+.r-item strong{font-size:17px}
+.r-item span{font-weight:800;white-space:nowrap}
+.r-item small{grid-column:1/-1;color:#6b5a48;font-size:14px}
+.r-info{background:var(--selva);color:#fff;padding-block:44px}
+.r-info .w{display:grid;gap:24px}
+.r-info h3{color:var(--maiz);font-size:24px;margin-bottom:6px}
+.r-info p{margin:0}
+.r-foot{background:var(--frijol);color:#e8dcc4;font-size:14px;padding-block:20px}
+@container (min-width:760px){
+ .r-hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;padding-top:48px}
+ .r-hero .txt{padding-bottom:56px}
+ .r-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .r-info .w{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* ---------- Portafolio ---------- */
+.p{--paper:#f7f6f2;--tinta:#0e0e10;--cob:#2b44ff;--gris:#6a6a72;font-family:Inter,sans-serif;background:var(--paper);color:var(--tinta)}
+.p h1,.p h2{font-family:"Instrument Serif",serif;font-weight:400;line-height:1.02;letter-spacing:-.02em;margin:0}
+.p-nav .w{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:12px;flex-wrap:wrap}
+.p-nav b{font-weight:700}
+.p-nav nav{display:flex;gap:18px;font-size:15px}
+.p-nav a{color:var(--tinta)}
+.p-hero .w{padding-block:20px 36px}
+.p-hero h1{font-size:clamp(44px,10cqw,112px)}
+.p-hero h1 em{font-style:italic}
+.p-hero p{font-size:18px;max-width:34em;color:var(--gris);margin:16px 0 0}
+.p-grid{display:grid;gap:14px;padding-bottom:48px}
+.p-card{margin:0}
+.p-card .art-box{aspect-ratio:4/5;background:#fff;overflow:hidden}
+.p-card.wide .art-box{aspect-ratio:16/10}
+.p-card figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding-top:8px}
+.p-card figcaption span{color:var(--gris);white-space:nowrap}
+.p-about{background:var(--cob);color:#fff;padding-block:48px}
+.p-about .w{display:grid;gap:24px}
+.p-about h2{font-size:clamp(34px,6cqw,60px)}
+.p-about ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:17px}
+.p-about li{border-top:1px solid rgba(255,255,255,.35);padding-top:10px;display:flex;justify-content:space-between;gap:12px}
+.p .btn{background:#fff;color:var(--cob);margin-top:20px}
+.p-foot{font-size:14px;color:var(--gris);padding-block:20px}
+@container (min-width:640px){.p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p-card.wide{grid-column:1/-1}}
+@container (min-width:980px){.p-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.p-card.wide{grid-column:span 2}.p-card.wide .art-box{aspect-ratio:auto;height:calc(100% - 30px)}.p-about .w{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+
+/* ---------- Construcción ---------- */
+.c{--sol:#ffc400;--carbon:#1b1d1f;--concreto:#e9e7e2;--oxido:#c2410c;font-family:Archivo,sans-serif;background:#fff;color:var(--carbon)}
+.c h1,.c h2,.c h3{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0}
+.c-nav{background:var(--carbon);color:#fff}
+.c-nav .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+.c-nav b{font-family:"Archivo Black";font-weight:400;font-size:20px}
+.c-nav b i{font-style:normal;color:var(--sol)}
+.c-nav .tel{font-weight:700;color:var(--sol);white-space:nowrap}
+.c-hero{background:var(--carbon);color:#fff;position:relative}
+.c-hero .pic{height:clamp(240px,46cqw,480px)}
+.c-hero .txt{padding-block:28px 40px}
+.c-hero h1{font-size:clamp(36px,7.5cqw,76px);max-width:12em}
+.c-hero p{font-size:18px;color:#d7d7d7;max-width:32em;margin:14px 0 22px}
+.c .btn.y{background:var(--sol);color:var(--carbon)}
+.c-serv{padding-block:52px}
+.c-serv h2,.c-proc h2,.c-form h2{font-size:clamp(30px,5cqw,46px)}
+.c-list{display:grid;gap:12px;margin-top:22px}
+.c-list div{background:var(--concreto);padding:20px;border-left:8px solid var(--sol)}
+.c-list h3{font-size:20px;margin-bottom:6px}
+.c-list p{margin:0;color:#45474b}
+.c-proc{background:var(--sol);padding-block:52px}
+.c-steps{display:grid;gap:18px;margin-top:22px;counter-reset:s}
+.c-steps div{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.c-steps div::before{content:counter(s);font:400 30px/1 "Archivo Black";background:var(--carbon);color:var(--sol);width:52px;height:52px;display:grid;place-items:center;grid-row:span 2}
+.c-steps b{font-size:18px}
+.c-steps span{color:#2c2c2c}
+.c-form{padding-block:52px}
+.c-form .w{display:grid;gap:24px}
+.c-form form{display:grid;gap:14px}
+.c-form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.c-form input,.c-form select,.c-form textarea{font:16px Archivo,sans-serif;padding:12px 14px;border:2px solid #bdbab3;border-radius:6px;background:#fff;color:var(--carbon);width:100%}
+.c-form input:focus,.c-form select:focus,.c-form textarea:focus{outline:3px solid var(--sol);border-color:var(--carbon)}
+.c-ok{background:#ecfdf3;border:2px solid #16a34a;padding:14px;border-radius:6px}
+.c-foot{background:var(--carbon);color:#bdbdbd;font-size:14px;padding-block:22px}
+@container (min-width:760px){
+ .c-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+ .c-hero .pic{height:100%;min-height:460px;order:2}
+ .c-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .c-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .c-form .w{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+}
+@container (min-width:1080px){.c-list{grid-template-columns:repeat(4,minmax(0,1fr))}.c-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Vitrina web<small>Páginas de prueba de Micky</small></div>
+  <nav class="tabs" aria-label="Páginas de ejemplo">
+    <a href="#restaurante">Restaurante</a>
+    <a href="#portafolio">Portafolio</a>
+    <a href="#construccion">Construcción</a>
+  </nav>
+  <div class="dev" role="group" aria-label="Ver como">
+    <button data-w="390">Celular</button>
+    <button data-w="820">Tablet</button>
+    <button data-w="0" aria-pressed="true">PC</button>
+  </div>
+</header>
+<p class="note">Todos los negocios, nombres, precios y teléfonos son de ejemplo.</p>
+
+<main class="room" id="room">
+<div class="stage" id="stage">
+
+<!-- ===== RESTAURANTE ===== -->
+<section class="site r" id="s-restaurante">
+  <div class="r-nav"><div class="w"><b>Arepera La Ceiba</b><nav><a href="#r-menu">Menú</a><a href="#r-info">Horario</a><a href="#r-info">Ubicación</a></nav></div></div>
+  <div class="r-hero"><div class="w">
+    <div class="txt">
+      <h1>Arepas hechas al momento, como en casa</h1>
+      <p>Masa amasada cada mañana, budare caliente y rellenos generosos. Para comer aquí, llevar o pedir por WhatsApp.</p>
+      <div class="cta"><a class="btn wa" href="#r-info">Pedir por WhatsApp</a><a class="btn alt" href="#r-menu">Ver el menú</a></div>
+    </div>
+    <div class="pic"><svg class="art" viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" aria-label="Ilustración de arepas en un plato">
+      <circle cx="430" cy="150" r="130" fill="#ffd34d"/>
+      <g fill="#0f5a3a" opacity=".9"><path d="M40 420 C60 300 120 250 170 230 C150 290 140 350 150 420Z"/><path d="M520 420 C540 330 580 300 600 290 L600 420Z"/></g>
+      <ellipse cx="320" cy="400" rx="260" ry="46" fill="#0f5a3a"/>
+      <ellipse cx="320" cy="388" rx="236" ry="34" fill="#1c7a50"/>
+      <g transform="translate(200 250)">
+        <ellipse cx="0" cy="96" rx="120" ry="20" fill="#0b3d28" opacity=".5"/>
+        <ellipse cx="0" cy="60" rx="120" ry="46" fill="#d99a2b"/>
+        <path d="M-118 46 Q0 -40 118 46 L112 54 Q0 10 -112 54Z" fill="#3a1f14"/>
+        <path d="M-112 52 Q-60 28 -20 40 Q20 30 60 44 Q90 36 112 52 Q0 18 -112 52Z" fill="#fff6dc"/>
+        <ellipse cx="0" cy="30" rx="120" ry="44" fill="#f2c25a"/>
+        <ellipse cx="-20" cy="20" rx="70" ry="18" fill="#f8d784" opacity=".7"/>
+        <g fill="#b66a1c" opacity=".55"><circle cx="-60" cy="30" r="7"/><circle cx="30" cy="14" r="5"/><circle cx="64" cy="40" r="8"/><circle cx="-10" cy="50" r="4"/></g>
+      </g>
+      <g transform="translate(410 300)">
+        <ellipse cx="0" cy="60" rx="96" ry="16" fill="#0b3d28" opacity=".5"/>
+        <ellipse cx="0" cy="28" rx="96" ry="38" fill="#d99a2b"/>
+        <path d="M-94 18 Q0 -10 94 18 L94 26 Q0 0 -94 26Z" fill="#9c3d1c"/>
+        <ellipse cx="0" cy="2" rx="96" ry="36" fill="#f2c25a"/>
+        <g fill="#b66a1c" opacity=".55"><circle cx="-40" cy="0" r="6"/><circle cx="36" cy="10" r="5"/></g>
+      </g>
+      <g fill="#d83a20"><circle cx="120" cy="330" r="10"/><circle cx="140" cy="342" r="8"/></g>
+    </svg></div>
+  </div></div>
+
+  <div class="r-menu w" id="r-menu">
+    <h2>Menú</h2>
+    <div class="r-cats" id="r-cats"></div>
+  </div>
+
+  <div class="r-info" id="r-info"><div class="w">
+    <div><h3>Horario</h3><p>Lunes a sábado: 7:00 a. m. a 9:00 p. m.<br>Domingo: 8:00 a. m. a 3:00 p. m.</p></div>
+    <div><h3>Ubicación</h3><p>Av. Principal de Los Robles, local 4<br>Frente a la plaza</p></div>
+    <div><h3>Pedidos</h3><p>WhatsApp: +58 412 555 0142<br>Delivery en un radio de 5 km</p></div>
+  </div></div>
+  <div class="r-foot"><div class="w">© 2026 Arepera La Ceiba · Sitio de ejemplo</div></div>
+</section>
+
+<!-- ===== PORTAFOLIO ===== -->
+<section class="site p" id="s-portafolio" hidden>
+  <div class="p-nav"><div class="w"><b>Valeria Ortiz</b><nav><a href="#p-trabajo">Trabajo</a><a href="#p-sobre">Sobre mí</a></nav></div></div>
+  <div class="p-hero"><div class="w">
+    <h1>Ilustración y marca para negocios <em>con carácter</em></h1>
+    <p>Diseño identidades, empaques y murales para cafés, librerías y marcas pequeñas que quieren verse inconfundibles.</p>
+  </div></div>
+  <div class="w p-grid" id="p-trabajo"></div>
+  <div class="p-about" id="p-sobre"><div class="w">
+    <div>
+      <h2>Hagamos algo que la gente quiera fotografiar</h2>
+      <a class="btn" href="#p-sobre">Escríbeme: hola@valeriaortiz.example</a>
+    </div>
+    <ul>
+      <li><span>Identidad de marca</span><span>desde $350</span></li>
+      <li><span>Ilustración editorial</span><span>desde $120</span></li>
+      <li><span>Empaque y etiquetas</span><span>desde $280</span></li>
+      <li><span>Murales</span><span>a cotizar</span></li>
+    </ul>
+  </div></div>
+  <div class="p-foot"><div class="w">© 2026 Valeria Ortiz · Portafolio de ejemplo</div></div>
+</section>
+
+<!-- ===== CONSTRUCCIÓN ===== -->
+<section class="site c" id="s-construccion" hidden>
+  <div class="c-nav"><div class="w"><b>Obra<i>Firme</i></b><span class="tel">+58 414 555 0187</span></div></div>
+  <div class="c-hero">
+    <div class="pic"><svg class="art" viewBox="0 0 600 480" preserveAspectRatio="xMidYMax slice" aria-label="Ilustración de una casa en construcción con una grúa">
+      <rect width="600" height="480" fill="#26292c"/>
+      <circle cx="470" cy="110" r="60" fill="#ffc400" opacity=".18"/>
+      <rect x="0" y="400" width="600" height="80" fill="#3a3d40"/>
+      <g stroke="#ffc400" stroke-width="6" fill="none">
+        <path d="M480 400 V70"/><path d="M500 400 V70"/>
+        <path d="M480 100 L500 130 L480 160 L500 190 L480 220 L500 250 L480 280 L500 310 L480 340 L500 370"/>
+        <path d="M160 70 H560"/><path d="M160 90 H480"/>
+        <path d="M200 70 L220 90 L240 70 L260 90 L280 70 L300 90 L320 70 L340 90 L360 70 L380 90 L400 70 L420 90 L440 70 L460 90"/>
+      </g>
+      <rect x="520" y="62" width="44" height="40" fill="#9aa0a6"/>
+      <line x1="250" y1="90" x2="250" y2="190" stroke="#cfd3d6" stroke-width="2"/>
+      <rect x="196" y="190" width="110" height="16" fill="#c2410c"/>
+      <path d="M90 260 L220 170 L350 260 Z" fill="none" stroke="#e9e7e2" stroke-width="8" stroke-linejoin="round"/>
+      <g stroke="#bdbab3" stroke-width="5"><path d="M220 170 V260"/><path d="M155 215 L220 260 L285 215"/></g>
+      <rect x="100" y="260" width="240" height="140" fill="#e9e7e2"/>
+      <g fill="#c9c5bd"><rect x="100" y="290" width="240" height="4"/><rect x="100" y="330" width="240" height="4"/><rect x="100" y="370" width="240" height="4"/></g>
+      <rect x="130" y="300" width="50" height="46" fill="#26292c"/>
+      <rect x="250" y="320" width="56" height="80" fill="#26292c"/>
+      <g stroke="#ffc400" stroke-width="5"><path d="M370 400 V300"/><path d="M420 400 V300"/><path d="M362 312 H428"/><path d="M362 352 H428"/><path d="M370 312 L420 352"/></g>
+      <g fill="#ffc400"><path d="M40 400 l14 -40 l14 40Z"/><path d="M548 400 l12 -34 l12 34Z"/></g>
+      <rect x="40" y="380" width="28" height="6" fill="#fff"/>
+    </svg></div>
+    <div class="txt w">
+      <h1>Construimos y remodelamos sin sorpresas en el presupuesto</h1>
+      <p>Casas, ampliaciones y locales comerciales. Presupuesto por escrito, cronograma semanal y fotos del avance en tu teléfono.</p>
+      <a class="btn y" href="#c-cotizar">Pedir cotización gratis</a>
+    </div>
+  </div>
+
+  <div class="c-serv w">
+    <h2>Lo que hacemos</h2>
+    <div class="c-list">
+      <div><h3>Obra nueva</h3><p>Viviendas de 1 y 2 plantas, desde las fundaciones hasta la entrega de llaves.</p></div>
+      <div><h3>Remodelación</h3><p>Cocinas, baños y fachadas con materiales que eliges tú.</p></div>
+      <div><h3>Ampliaciones</h3><p>Segundo piso, terrazas y cuartos adicionales con cálculo estructural.</p></div>
+      <div><h3>Impermeabilización</h3><p>Techos y losas con garantía escrita de 3 años.</p></div>
+    </div>
+  </div>
+
+  <div class="c-proc"><div class="w">
+    <h2>Cómo trabajamos</h2>
+    <div class="c-steps">
+      <div><b>Visita sin costo</b><span>Medimos y escuchamos lo que necesitas.</span></div>
+      <div><b>Presupuesto detallado</b><span>Partida por partida, en 72 horas.</span></div>
+      <div><b>Obra con cronograma</b><span>Reporte semanal con fotos del avance.</span></div>
+      <div><b>Entrega y garantía</b><span>Revisión final juntos y garantía por escrito.</span></div>
+    </div>
+  </div></div>
+
+  <div class="c-form" id="c-cotizar"><div class="w">
+    <div><h2>Pide tu cotización</h2><p>Déjanos tus datos y el tipo de obra. Respondemos en menos de 24 horas hábiles.</p><p><b>Teléfono:</b> +58 414 555 0187<br><b>Correo:</b> obras@obrafirme.example</p></div>
+    <form id="c-f">
+      <label for="c-n">Nombre<input id="c-n" required autocomplete="name"></label>
+      <label for="c-t">Teléfono<input id="c-t" required type="tel" inputmode="tel" autocomplete="tel"></label>
+      <label for="c-o">Tipo de obra<select id="c-o"><option>Remodelación</option><option>Obra nueva</option><option>Ampliación</option><option>Impermeabilización</option></select></label>
+      <label for="c-m">Cuéntanos un poco<textarea id="c-m" rows="3"></textarea></label>
+      <button class="btn y" type="submit">Enviar solicitud</button>
+      <div class="c-ok" id="c-ok" hidden></div>
+    </form>
+  </div></div>
+  <div class="c-foot"><div class="w">© 2026 ObraFirme Construcciones · Sitio de ejemplo</div></div>
+</section>
+
+</div>
+</main>
+
+<script>
+{
+const menu=[
+ {c:"Arepas",i:[["Reina pepiada","Pollo, aguacate y mayonesa casera","$4,50"],["Pabellón","Carne mechada, caraotas, queso y tajadas","$5,50"],["Dominó","Caraotas negras y queso blanco rallado","$3,50"],["Pelúa","Carne mechada con queso amarillo","$5,00"]]},
+ {c:"Para acompañar",i:[["Tequeños (6)","Con salsa de ajo","$4,00"],["Tajadas","Plátano maduro frito","$2,00"],["Yuca frita","Con guasacaca","$2,50"]]},
+ {c:"Bebidas",i:[["Papelón con limón","Natural, recién hecho","$1,50"],["Jugo de parchita","Vaso grande","$2,00"],["Malta","Bien fría","$1,50"],["Café guayoyo","Taza","$1,00"]]}
+];
+document.getElementById("r-cats").innerHTML=menu.map(m=>`<div><h3>${m.c}</h3>${m.i.map(([n,d,p])=>`<div class="r-item"><strong>${n}</strong><span>${p}</span><small>${d}</small></div>`).join("")}</div>`).join("");
+
+const works=[["Café Montaña","Identidad y empaque","2026",1],["Librería Puerto","Ilustración de fachada","2026",0],["Festival de Cacao","Afiche","2025",0],["Taller Barro","Logotipo y etiquetas","2025",0],["Revista Ruta","Portada editorial","2025",0]];
+const inks=["#2b44ff","#0e0e10","#e4572e","#2b44ff","#0e0e10"];
+function art(seed,ink,wide){
+ let s=seed*7919+13;const r=()=>(s=s*16807%2147483647)/2147483647;
+ const W=wide?800:400,H=500;let g="";
+ g+=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+ g+=`<circle cx="${W*(.3+r()*.4)}" cy="${H*(.3+r()*.3)}" r="${120+r()*80}" fill="${ink}"/>`;
+ for(let k=0;k<6;k++){const x=r()*W,y=r()*H,z=20+r()*70;g+=r()>.5?`<rect x="${x}" y="${y}" width="${z}" height="${z*(.5+r())}" fill="${ink}" opacity="${.25+r()*.6}" transform="rotate(${r()*40-20} ${x} ${y})"/>`:`<circle cx="${x}" cy="${y}" r="${z/2}" fill="none" stroke="${ink}" stroke-width="${4+r()*8}"/>`}
+ for(let k=0;k<14;k++)g+=`<line x1="0" y1="${H-40-k*9}" x2="${W}" y2="${H-40-k*9}" stroke="${ink}" stroke-width="2" opacity=".25"/>`;
+ return `<svg class="art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+document.getElementById("p-trabajo").innerHTML=works.map(([t,k,y,w],i)=>`<figure class="p-card${w?" wide":""}"><div class="art-box">${art(i+3,inks[i],w)}</div><figcaption><b>${t}</b><span>${k} · ${y}</span></figcaption></figure>`).join("");
+
+const f=document.getElementById("c-f"),ok=document.getElementById("c-ok");
+f.addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("c-n").value.trim();ok.textContent=`Gracias, ${n}. Esta es una página de demostración, así que la solicitud no se envió. En el sitio real llegaría por correo o WhatsApp.`;ok.hidden=false;});
+
+const sites=["restaurante","portafolio","construccion"];
+const links=[...document.querySelectorAll(".tabs a")];
+function route(){
+ let h=location.hash.slice(1);
+ if(!sites.includes(h)){ if(h&&document.getElementById(h))return; h=sites[0]; }
+ sites.forEach(id=>document.getElementById("s-"+id).hidden=id!==h);
+ links.forEach(a=>a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+
+const room=document.getElementById("room"),stage=document.getElementById("stage");
+document.querySelectorAll(".dev button").forEach(b=>b.addEventListener("click",()=>{
+ const w=+b.dataset.w;
+ document.querySelectorAll(".dev button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ stage.style.maxWidth=w?(w+20)+"px":"";room.classList.toggle("framed",!!w);
+}));
+}
+</script>
+</body>
+</html>
